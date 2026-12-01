@@ -1,0 +1,30 @@
+# DJ TV Guide web, as an app on ZimaOS (App Store → Custom app → paste this) or any Docker host.
+# Set TUNARR_URL to your Tunarr address. The page is then at http://<server>:8095
+# It downloads the newest DJ TV Guide web from GitHub each time it starts: restart it to update.
+name: dj-tv-guide-web
+services:
+  dj-tv-guide-web:
+    image: nginx:alpine
+    container_name: dj-tv-guide-web
+    restart: unless-stopped
+    environment:
+      TUNARR_URL: http://192.168.1.20:8000   # your Tunarr address
+    ports:
+      - "8095:80"
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        wget -qO /tmp/site.tgz https://codeload.github.com/dezzrap/dj-tv-guide-web/tar.gz/refs/heads/main
+        rm -rf /usr/share/nginx/html/* && tar xzf /tmp/site.tgz -C /usr/share/nginx/html --strip-components=1
+        sed "s#TUNARR_URL#$${TUNARR_URL}#" /usr/share/nginx/html/deploy/nginx.conf > /etc/nginx/conf.d/default.conf
+        exec nginx -g 'daemon off;'
+x-casaos:
+  main: dj-tv-guide-web
+  port_map: "8095"
+  scheme: http
+  index: /
+  title:
+    custom: DJ TV Guide
+  icon: https://raw.githubusercontent.com/dezzrap/dj-tv-guide-web/main/img/logo.png

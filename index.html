@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' http: https: data: blob:; media-src 'self' http: https: blob:; connect-src 'self' http: https:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>DJ TV Guide</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><img src="img/logo.png" alt=""><span><b class="dj">DJ</b> <b class="t">T</b>V Guide</span></div>
+  <span id="clock"></span>
+  <nav>
+    <button class="btn" id="allBtn">All channels</button>
+    <button class="btn" id="favBtn">★ Favorites</button>
+    <button class="btn" id="setBtn">Settings</button>
+  </nav>
+</header>
+
+<section id="hero">
+  <div id="info">
+    <img id="poster" alt="" hidden>
+    <div class="text">
+      <div id="infoChannel"></div>
+      <h1 id="infoTitle">Loading channels…</h1>
+      <div id="infoTime"></div>
+      <p id="infoDesc"></p>
+    </div>
+  </div>
+  <div id="stage">
+    <video id="video" playsinline muted></video>
+    <div id="stageMsg" hidden></div>
+    <div id="spinner" hidden></div>
+    <button id="unmute" class="btn small" hidden>🔊 Sound on</button>
+    <button id="fullBtn" class="btn small" title="Full screen (F)">⛶ Full screen</button>
+    <div id="number" hidden></div>
+    <div id="banner" hidden>
+      <img id="bLogo" alt="">
+      <div class="b-text">
+        <div id="bChannel"></div>
+        <div id="bTitle"></div>
+        <div id="bTime"></div>
+        <div class="bar"><i id="bBar"></i></div>
+        <div id="bNext"></div>
+        <div class="keys">▲▼ channels · ◀ last channel · Esc guide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide" tabindex="0" aria-label="TV guide">
+  <div id="timeline"></div>
+  <div id="rows"></div>
+  <div class="shift">
+    <button class="btn small" id="earlier">◀ Earlier</button>
+    <button class="btn small" id="nowBtn">Now</button>
+    <button class="btn small" id="later">Later ▶</button>
+  </div>
+</section>
+
+<dialog id="settings">
+  <h2>Settings</h2>
+  <p class="muted">Channels come from the Tunarr server this page is on. To use something else, paste an M3U playlist link (and a guide link) below. Other servers must allow this page to read them.</p>
+  <label>Playlist (M3U) link<input id="m3uIn" placeholder="Blank = this server's Tunarr"></label>
+  <label>Guide (XMLTV) link<input id="xmlIn" placeholder="Blank = found by itself"></label>
+  <label class="check"><input type="checkbox" id="startIn"> Start playing the last channel</label>
+  <div class="row">
+    <button class="btn" id="showHidden">Show hidden channels</button>
+    <button class="btn" id="refresh">Refresh guide</button>
+  </div>
+  <div class="row end">
+    <button class="btn ghost" id="setCancel">Cancel</button>
+    <button class="btn main" id="setSave">Save</button>
+  </div>
+  <p class="muted small">DJ TV Guide for the web · Fire TV / Google TV app: <a href="https://github.com/dezzrap/dj-tv-guide/releases/latest">download</a></p>
+</dialog>
+
+<div id="menu" class="pop" hidden></div>
+<div id="toast" hidden></div>
+<script src="vendor/hls.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
